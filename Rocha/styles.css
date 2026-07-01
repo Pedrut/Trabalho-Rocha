@@ -1,0 +1,180 @@
+:root {
+  color-scheme: dark;
+  font-family: "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #1f4f2f;
+  color: #f8f8f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app-shell {
+  width: min(1200px, 100%);
+  background: #295c39;
+  border: 6px solid #112b16;
+  box-shadow: 0 0 0 4px #4fa267 inset;
+  padding: 20px;
+}
+
+.banner {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.banner h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px #112b16;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+
+.board-panel, .control-panel {
+  background: #2e6b41;
+  border: 4px solid #163b23;
+  padding: 14px;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 560px;
+}
+
+.stage-row {
+  border: 3px solid #173622;
+  background: #3d7f51;
+  padding: 10px;
+}
+
+.stage-label {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.piles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pile {
+  min-width: 96px;
+  padding: 8px;
+  border: 3px solid #19351d;
+  background: #234b2d;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.pile-count {
+  width: 100%;
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+
+.pile img {
+  width: 52px;
+  height: 70px;
+  object-fit: cover;
+}
+
+.card-animate {
+  animation: cardPop 320ms ease-out;
+}
+
+@keyframes cardPop {
+  0% {
+    transform: scale(0.8) rotate(-3deg);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.04) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.active-pile {
+  outline: 3px solid #ffe66d;
+  outline-offset: 2px;
+}
+
+.status-box, .hint-box {
+  border: 3px solid #173622;
+  background: #21492d;
+  padding: 10px;
+  margin-bottom: 10px;
+  min-height: 54px;
+}
+
+.control-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pixel-btn {
+  border: 3px solid #122a16;
+  color: #f8f8f0;
+  padding: 10px 0;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.split-btn { background: #9f2b2b; }
+.merge-btn { background: #244a9f; }
+.next-btn { background: #7a5e1d; }
+
+.stats {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.merge-log {
+  border: 3px solid #163b23;
+  background: linear-gradient(180deg, #132d1a 0%, #1e4e2b 100%);
+  color: #e6e6e6;
+  padding: 10px;
+  margin-top: 10px;
+  font-family: monospace;
+  font-size: 12px;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre-wrap;
+  box-shadow: inset 0 0 0 4px #2e6b41;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .game-layout { grid-template-columns: 1fr; }
+}

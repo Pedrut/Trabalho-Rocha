@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trabalho Mergesort</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="banner">
+        <h1>TRABALHO MERGESORT BY: Pedro Barros & Graziela Souza</h1>
+        <p class="subtitle">Objetivo: ordenar os valores das cartas.</p>
+      </header>
+
+      <main class="game-layout">
+        <section class="board-panel">
+          <div id="status" class="status-box"></div>
+          <div id="board" class="board"></div>
+        </section>
+
+        <aside class="control-panel">
+          <div class="control-buttons">
+            <button id="splitBtn" class="pixel-btn split-btn">DIVIDIR</button>
+            <button id="mergeBtn" class="pixel-btn merge-btn">COMBINAR</button>
+            <button id="nextBtn" class="pixel-btn next-btn">REPETIR</button>
+          </div>
+
+          <div id="hintBox" class="hint-box"></div>
+          <div class="stats">
+            <div>Comparações: <span id="comparisonCount">0</span></div>
+            <div>Modo: <span id="modeLabel">Dividir</span></div>
+          </div>
+          <pre id="mergeLog" class="merge-log" aria-label="Merge Log">Painel de Logs: aguardando registros de fusão...</pre>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
